@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipment_manager,equipment_manager,model_equipment_item,equipment_maintenance.group_manager,1,1,1,1
+access_equipment_employee,equipment_employee,model_equipment_item,equipment_maintenance.group_employee,1,0,0,0
+
+access_category_manager,category_manager,model_equipment_category,equipment_maintenance.group_manager,1,1,1,1
+access_category_employee,category_employee,model_equipment_category,equipment_maintenance.group_employee,1,0,0,0
+
+access_request_manager,request_manager,model_maintenance_request,equipment_maintenance.group_manager,1,1,1,1
+access_request_employee,request_employee,model_maintenance_request,equipment_maintenance.group_employee,1,1,1,0
+
+access_history_manager,history_manager,model_maintenance_history,equipment_maintenance.group_manager,1,1,1,1
+access_history_employee,history_employee,model_maintenance_history,equipment_maintenance.group_employee,1,0,0,0
+
+access_report_manager,report_manager,model_equipment_maintenance_report,equipment_maintenance.group_manager,1,1,1,1
+access_report_employee,report_employee,model_equipment_maintenance_report,equipment_maintenance.group_employee,1,0,0,0

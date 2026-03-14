@@ -1,0 +1,52 @@
+<odoo>
+    <template id="equipment_maintenance_portal_requests" name="My Maintenance Requests">
+        <t t-call="portal.portal_layout">
+            <div class="container mt16 o_portal_section">
+                <h2>My Maintenance Requests</h2>
+                <t t-call="portal.portal_pager"/>
+                <table class="table table-striped o_portal_table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Equipment</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Planned</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="request_ids" t-as="req">
+                            <tr>
+                                <td>
+                                    <a t-att-href="'/my/maintenance/request/%s' % req.id">
+                                        <t t-esc="req.name"/>
+                                    </a>
+                                </td>
+                                <td><t t-esc="req.equipment_id.name"/></td>
+                                <td><t t-esc="req.state"/></td>
+                                <td><t t-esc="req.priority"/></td>
+                                <td><t t-esc="req.planned_date"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="equipment_maintenance_portal_request_detail" name="Maintenance Request Detail">
+        <t t-call="portal.portal_layout">
+            <div class="container mt16">
+                <h1>Maintenance Request</h1>
+                <table class="table">
+                    <tr><th>Reference</th><td><t t-esc="maintenance_request.name"/></td></tr>
+                    <tr><th>Equipment</th><td><t t-esc="maintenance_request.equipment_id.name"/></td></tr>
+                    <tr><th>Status</th><td><t t-esc="maintenance_request.state"/></td></tr>
+                    <tr><th>Priority</th><td><t t-esc="maintenance_request.priority"/></td></tr>
+                    <tr><th>Planned</th><td><t t-esc="maintenance_request.planned_date"/></td></tr>
+                    <tr><th>Description</th><td><t t-esc="maintenance_request.description"/></td></tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

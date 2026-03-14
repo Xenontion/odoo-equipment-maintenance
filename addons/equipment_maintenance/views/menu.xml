@@ -1,0 +1,15 @@
+<odoo>
+
+<menuitem id="equipment_root" name="Equipment"/>
+
+<menuitem id="equipment_dashboard" name="Dashboard" parent="equipment_root" action="dashboard"/>
+
+<menuitem id="equipment_items" name="Equipment" parent="equipment_root" action="equipment_action"/>
+
+<menuitem id="equipment_categories" name="Categories" parent="equipment_root" action="category_action"/>
+
+<menuitem id="equipment_requests" name="Requests" parent="equipment_root" action="request_action"/>
+
+<menuitem id="equipment_analytics" name="Analytics" parent="equipment_root" action="action_equipment_maintenance_report"/>
+
+</odoo>

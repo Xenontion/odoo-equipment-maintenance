@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="EquipmentMaintenance.Dashboard">
+        <div class="o_equipment_dashboard p-4">
+            <h1>Equipment Maintenance Dashboard</h1>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3 mb-3">
+                        <div class="text-muted small uppercase">Total Equipment</div>
+                        <div class="h2 text-primary" t-esc="state.data.equipment_count || 0"/>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,83 @@
+<odoo>
+    <record id="view_request_search" model="ir.ui.view">
+        <field name="name">maintenance.request.search</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <search string="Maintenance Requests">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+                <filter name="open" string="Open" domain="[('state','in',['draft','progress'])]"/>
+                <filter name="done" string="Done" domain="[('state','=','done')]"/>
+                <filter name="cancel" string="Cancelled" domain="[('state','=','cancel')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_request_kanban" model="ir.ui.view">
+        <field name="name">maintenance.request.kanban</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record">
+                            <div class="o_kanban_primary_bottom">
+                                <strong><field name="name"/></strong>
+                                <div><field name="state"/></div>
+                            </div>
+                            <div class="o_kanban_secondary_bottom">
+                                <div><field name="equipment_id"/></div>
+                                <div><field name="user_id"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_request_tree" model="ir.ui.view">
+        <field name="name">maintenance.request.list</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="user_id"/>
+                <field name="priority"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Request">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="equipment_id"/>
+                        <field name="user_id"/>
+                        <field name="priority"/>
+                        <field name="planned_date"/>
+                        <field name="state"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="request_action" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_request_search"/>
+    </record>
+</odoo>
